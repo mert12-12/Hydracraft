@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HydraCraft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#040c1f;--sea:#0b1d44;--line:#1f4a9c;--blue:#2f8cff;--ice:#7fe3ff;--text:#eaf3ff;--muted:#9db6e0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.6 'Nunito Sans',system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#123a80 0,var(--deep) 65%) fixed var(--deep)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:#040c1fee;border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding-block:10px}
+nav a{color:var(--muted);text-decoration:none;font-weight:800;padding:6px 12px;border:2px solid transparent}
+nav a:hover{color:var(--ice)}
+nav a[aria-current]{background:var(--sea);border-color:var(--blue);color:var(--text)}
+h1,h2,h3{font-family:'Russo One',Impact,sans-serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:clamp(2.4rem,11vw,5.5rem);text-align:center;background:linear-gradient(#fff,var(--ice) 35%,var(--blue) 75%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #2f8cff99)}
+h2{font-size:2rem;margin:32px 0 6px;color:var(--ice)}
+h3{font-size:1.3rem;color:var(--ice)}
+canvas{background:radial-gradient(ellipse at 50% 45%,#2f8cff55,transparent 65%);display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+.center{text-align:center}
+.note{color:var(--muted);margin:4px 0 18px}
+.ip{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;background:var(--sea);border:2px solid var(--blue);padding:10px 14px;box-shadow:0 0 24px #2f8cff66}
+code{font-size:1.05rem;color:var(--ice)}
+button,.btn{font:800 .95rem 'Nunito Sans',sans-serif;background:linear-gradient(#55b4ff,var(--blue));color:#031027;border:0;border-bottom:4px solid #1559b8;padding:9px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{filter:brightness(1.15)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:24px}
+.card{background:linear-gradient(160deg,#12316b,var(--sea));border:2px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--text);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--ice);box-shadow:0 8px 26px #2f8cff55}
+.card ul{margin:0;padding-left:18px;flex:1}
+.price{font:1.5rem 'Russo One',sans-serif}
+.box{background:var(--sea);border:2px solid var(--line);padding:16px;margin-bottom:12px}
+details summary{cursor:pointer;font-weight:800;color:var(--ice)}
+pre{white-space:pre-wrap;background:var(--deep);padding:12px;border:1px solid var(--line);color:var(--ice)}
+footer{margin-top:56px;border-top:2px solid var(--line);padding-block:16px;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#ana">Ana Sayfa</a><a href="#magaza">Mağaza</a><a href="#wiki">Wiki</a><a href="#kurallar">Kurallar</a><a href="#yetkili">Yetkili Alımı</a>
+</div></nav>
+<main class="wrap">
+
+<section data-sayfa="ana">
+<canvas id="hydra" width="1520" height="1100" role="img" aria-label="Mavi, üç başlı hydra"></canvas>
+<p class="note center">Hydra'yı döndürmek için sağa sola sürükle</p>
+<h1>HYDRACRAFT</h1>
+<p class="note center">Minecraft Java 1.21.11 sunucusu</p>
+<div class="center"><div class="ip"><code id="ip"></code><button id="ipKopya" type="button">IP'yi kopyala</button></div></div>
+<div class="grid">
+<a class="card" href="#magaza"><h3>Mağaza</h3>Rütbe paketlerine göz at.</a>
+<a class="card" href="#wiki"><h3>Wiki</h3>Sunucuya nasıl girilir, öğren.</a>
+<a class="card" href="#kurallar"><h3>Kurallar</h3>Oynamadan önce oku.</a>
+<a class="card" href="#yetkili"><h3>Yetkili Alımı</h3>Ekibe başvur.</a>
+</div>
+</section>
+
+<section data-sayfa="magaza" hidden>
+<h2>Mağaza</h2>
+<p class="note">Paketler ve fiyatlar örnektir. Ödeme sistemi henüz açık değil.</p>
+<div class="grid" id="urunler"></div>
+<p class="box" id="msg" role="status" hidden></p>
+</section>
+
+<section data-sayfa="wiki" hidden>
+<h2>Wiki</h2><p class="note">Sunucu rehberi</p>
+<details class="box" open><summary>Sunucuya nasıl girerim?</summary><ol><li>Minecraft Java 1.21.11 sürümünü aç.</li><li>Çok Oyunculu bölümüne gir.</li><li>Sunucu Ekle'ye bas ve IP adresini yaz.</li></ol></details>
+<details class="box"><summary>Kayıt ve giriş sistemi</summary><p>Yakında eklenecek.</p></details>
+<details class="box"><summary>Yetkili rütbeleri</summary><p><b style="color:#e0383e">Kurucu</b><br><b style="color:#4a6cff">Admin</b><br><b style="color:#55ff55">Rehber</b><br><b style="color:#1fa83a">D.Rehber</b></p></details>
+</section>
+
+<section data-sayfa="kurallar" hidden>
+<h2>Kurallar</h2><p class="note">Sunucuya giren herkes bu kuralları kabul etmiş sayılır.</p>
+<div class="box"><h3>Oyun</h3><ul><li>Hile ve hileli mod kullanmak yasaktır.</li><li>Oyun hatalarından yararlanma, yetkiliye bildir.</li><li>Başkasının yapısına zarar verme, eşyasını alma.</li></ul></div>
+<div class="box"><h3>Sohbet</h3><ul><li>Küfür ve hakaret yasaktır.</li><li>Spam ve reklam yapma.</li><li>Kişisel bilgilerini paylaşma, başkasınınkini isteme.</li></ul></div>
+</section>
+
+<section data-sayfa="yetkili" hidden>
+<h2>Yetkili Alımı</h2><p class="note">Alınan roller: Admin, Rehber, D.Rehber</p>
+<div class="box"><h3>Aranan özellikler</h3><ul><li>Kurallara hâkim olmak</li><li>Oyunculara sabırlı ve saygılı davranmak</li><li>Sunucuda düzenli aktif olmak</li></ul></div>
+<div class="box"><h3>Nasıl başvurulur?</h3><p>Formu kopyala, doldur ve Discord'da yetkililere gönder. Şifre veya kişisel bilgi yazma.</p>
+<pre id="form">Minecraft adı:
+İstediğin rol:
+Günde kaç saat aktifsin:
+Daha önce yetkililik yaptın mı:
+Neden seni seçmeliyiz:</pre>
+<button id="formKopya" type="button">Formu kopyala</button></div>
+</section>
+
+<p class="center" style="margin-top:32px">Discord: <strong id="discord"></strong></p>
+<footer>HydraCraft, Mojang veya Microsoft ile bağlantılı resmi bir Minecraft hizmeti değildir.</footer>
+</main>
+
+<script>
+// ---- BURAYI DÜZENLE ----
+const IP = "Yakında";
+const DISCORD = "Yakında";
+const URUNLER = [
+  {ad:"VIP", fiyat:"50 TL", ozellik:["Sohbette VIP etiketi","Renkli isim"]},
+  {ad:"VIP+", fiyat:"100 TL", ozellik:["VIP özellikleri","Parçacık efektleri"]},
+  {ad:"Hydra", fiyat:"200 TL", ozellik:["VIP+ özellikleri","Özel Hydra etiketi","Lobi evcil hayvanı"]}
+];
+// ------------------------
+const $ = id => document.getElementById(id);
+$("ip").textContent = IP; $("discord").textContent = DISCORD;
+URUNLER.forEach(u => {
+  const c = document.createElement("div"); c.className = "card";
+  c.innerHTML = `<h3>${u.ad}</h3><ul>${u.ozellik.map(o=>`<li>${o}</li>`).join("")}</ul><div class="price">${u.fiyat}</div>`;
+  const b = document.createElement("button"); b.type="button"; b.textContent="İncele";
+  b.onclick = () => { $("msg").hidden=false; $("msg").textContent=`${u.ad} paketi henüz satışta değil.`; };
+  c.append(b); $("urunler").append(c);
+});
+function kopyala(dugme, kaynak){
+  const sec = () => { getSelection().selectAllChildren(kaynak); dugme.textContent="Seçildi, kopyala"; };
+  if(!navigator.clipboard) return sec();
+  navigator.clipboard.writeText(kaynak.textContent).then(()=>dugme.textContent="Kopyalandı", sec);
+}
+$("ipKopya").onclick = e => kopyala(e.target, $("ip"));
+$("formKopya").onclick = e => kopyala(e.target, $("form"));
+function sayfa(){
+  const ad = location.hash.slice(1);
+  const hepsi = [...document.querySelectorAll("[data-sayfa]")];
+  const sec = hepsi.some(s=>s.dataset.sayfa===ad) ? ad : "ana";
+  hepsi.forEach(s=>s.hidden = s.dataset.sayfa!==sec);
+  document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+sec ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  scrollTo(0,0);
+}
+addEventListener("hashchange", sayfa); sayfa();
+
+// ---- 3D HYDRA (WebGL) ----
+const cv = $("hydra");
+const gl = cv.getContext("webgl");
+function hydra3d(){
+const D=[]; // konum3, normal3, uv2, renk3, malzeme, salınım, faz
+const ekle=(a,b)=>a.map((v,i)=>v+b[i]), cik=(a,b)=>a.map((v,i)=>v-b[i]), car=(a,s)=>a.map(v=>v*s);
+const vek=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const bir=a=>car(a,1/(Math.hypot(...a)||1));
+const bez=(p,t)=>{const u=1-t;return [0,1,2].map(i=>u*u*u*p[0][i]+3*u*u*t*p[1][i]+3*u*t*t*p[2][i]+t*t*t*p[3][i]);};
+// eğri boyunca kalınlığı değişen boru: r(t) -> [yan, dikey]
+function boru(p,r,renk,mal,salin=()=>0,faz=0,N=40,M=24){
+  const G=[]; let uz=0, once=bez(p,0);
+  for(let i=0;i<=N;i++){
+    const t=i/N, c=bez(p,t); uz+=Math.hypot(...cik(c,once)); once=c;
+    const T=bir(cik(bez(p,Math.min(1,t+.002)),bez(p,Math.max(0,t-.002))));
+    const ref=Math.abs(T[0])>.95?[0,0,1]:[1,0,0];
+    const U=bir(vek(T,ref)), S=vek(U,T), [a,b]=r(t), sira=[];
+    for(let j=0;j<=M;j++){
+      const q=j/M*Math.PI*2;
+      sira.push({k:ekle(c,ekle(car(S,Math.cos(q)*a),car(U,Math.sin(q)*b))), uv:[j/M,uz], w:salin(t)});
+    }
+    G.push(sira);
+  }
+  const n=(i,j)=>{ const du=cik(G[i][(j+1)%M].k,G[i][(j+M-1)%M].k), dv=cik(G[Math.min(N,i+1)][j].k,G[Math.max(0,i-1)][j].k);
+    let v=bir(vek(du,dv)); const orta=car(ekle(G[i][0].k,G[i][M/2].k),.5); if(v.reduce((s,x,k)=>s+x*(G[i][j].k[k]-orta[k]),0)<0) v=car(v,-1); return v; };
+  const yaz=(i,j)=>{const g=G[i][j]; D.push(...g.k,...n(i,j),...g.uv,...renk,mal,g.w,faz);};
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){ yaz(i,j);yaz(i+1,j);yaz(i+1,j+1); yaz(i,j);yaz(i+1,j+1);yaz(i,j+1); }
+}
+const koni=(a,orta,b,r,renk,faz,w=1)=>boru([a,orta,orta,b],t=>[r*(1-t)+.004,r*(1-t)+.004],renk,0,()=>w,faz,10,8);
+const top=(c,rx,ry,rz,renk,mal,faz,w=1)=>boru([[c[0],c[1],c[2]-rz],[c[0],c[1],c[2]-rz/3],[c[0],c[1],c[2]+rz/3],[c[0],c[1],c[2]+rz]],
+  t=>{const s=Math.sin(Math.PI*(.02+t*.96));return [rx*s,ry*s];},renk,mal,()=>w,faz,12,14);
+const ucgen3=(a,b,c,renk,faz,w,mal=6)=>{ const n=bir(vek(cik(b,a),cik(c,a))); const w3=Array.isArray(w)?w:[w,w,w];
+  [a,b,c].forEach((k,i)=>D.push(...k,...n,i===2?1:0,i===0?0:1,...renk,mal,w3[i],faz)); };
+// kemikli, taraklı zar
+function zar(kok,uclar,renk,faz,w,kalin){
+  uclar.forEach((u,i)=>{ koni(kok,car(ekle(kok,u),.5),u,kalin,KEMIK,faz,w);
+    if(i){ const o=uclar[i-1], ara=ekle(car(ekle(o,u),.36),car(kok,.28)); ucgen3(kok,o,ara,renk,faz,w); ucgen3(kok,ara,u,renk,faz,w); } });
+}
+const MAVI=[.04,.23,.62], KOYU=[.02,.09,.3], KEMIK=[.72,.8,.9], DIS=[.93,.94,.86];
+// profil noktaları arasında yumuşak geçiş
+const profil=dizi=>t=>{const s=t*(dizi.length-1),i=Math.min(dizi.length-2,s|0),f=s-i;return [0,1].map(k=>dizi[i][k]*(1-f)+dizi[i+1][k]*f);};
+function kafa(H,o,faz,yon){
+  const c=Math.cos(yon), s=Math.sin(yon);
+  const P=(x,y,z)=>[H[0]+(x*c+z*s)*o, H[1]+y*o, H[2]+(-x*s+z*c)*o];
+  const R=d=>{const f=profil(d);return t=>car(f(t),o);};
+  const tam=()=>1;
+  boru([P(0,0,-.55),P(0,.2,0),P(0,.12,.7),P(0,-.02,1.45)], R([[.2,.2],[.5,.4],[.54,.38],[.36,.23],[.29,.17],[.24,.14],[.03,.03]]),MAVI,1,tam,faz,32,28);
+  boru([P(0,-.2,-.35),P(0,-.43,.2),P(0,-.62,.7),P(0,-.7,1.22)], R([[.2,.15],[.4,.16],[.3,.12],[.2,.09],[.02,.02]]),KOYU,1,tam,faz,24,20);
+  boru([P(0,-.2,-.2),P(0,-.32,.3),P(0,-.43,.65),P(0,-.49,1.0)], R([[.2,.07],[.27,.06],[.12,.04],[.02,.02]]),[.28,.02,.08],0,tam,faz,16,12);
+  boru([P(0,-.36,.4),P(0,-.5,.9),P(0,-.4,1.25),P(0,-.5,1.55)], R([[.08,.035],[.05,.025],[.025,.015]]),[.7,.15,.4],0,tam,faz,20,8);
+  for(const x of [-1,1]){
+    koni(P(0,-.5,1.54),P(x*.05,-.5,1.65),P(x*.14,-.46,1.76),.025*o,[.7,.15,.4],faz);
+    // göz, göz bebeği, kaş
+    top(P(x*.42,.2,.35),.11*o,.065*o,.16*o,[.35,1,1],2,faz);
+    top(P(x*.515,.2,.38),.028*o,.064*o,.075*o,[.02,.4,.85],2,faz);
+    top(P(x*.538,.2,.38),.025*o,.062*o,.025*o,[0,.01,.05],0,faz);
+    boru([P(x*.3,.31,.72),P(x*.5,.35,.46),P(x*.54,.35,.2),P(x*.42,.45,-.15)],R([[.03,.03],[.1,.07],[.08,.06],[.02,.02]]),KOYU,1,tam,faz,16,10);
+    top(P(x*.14,.1,1.3),.045*o,.035*o,.07*o,[0,.01,.05],0,faz);
+    // boynuzlar
+    boru([P(x*.27,.3,-.1),P(x*.5,.72,-.4),P(x*.62,.9,-.95),P(x*.52,1.22,-1.4)],t=>car([.13,.13],o*(1-t)+.004),KEMIK,3,tam,faz,24,12);
+    boru([P(x*.4,.08,-.25),P(x*.7,.22,-.5),P(x*.82,.28,-.8),P(x*.92,.44,-1.05)],t=>car([.08,.08],o*(1-t)+.004),KEMIK,3,tam,faz,16,10);
+    for(let i=0;i<3;i++) koni(P(x*.38,-.1-i*.14,-.2),P(x*.6,-.12-i*.18,-.55),P(x*.7,-.05-i*.24,-.95),.09*o,KOYU,faz);
+    // dişler
+    [[.29,1.0,.34,1],[.27,.78,.2,1],[.33,.55,.15,1],[.22,1.22,.2,1]].forEach(([ax,z,boy])=>koni(P(x*ax*.9,-.1,z),P(x*ax,-.1-boy*.6,z+.04),P(x*ax*.9,-.1-boy,z-.04),.045*o,DIS,faz));
+    [[.19,1.08,.24],[.24,.82,.14],[.28,.58,.11]].forEach(([ax,z,boy])=>koni(P(x*ax,-.6-(z-.7)*.12,z),P(x*ax*1.08,-.5,z+.03),P(x*ax,-.6+boy,z),.035*o,DIS,faz));
+  }
+  for(const x of [-1,1]){
+    // yanak yelpazesi
+    zar(P(x*.4,0,-.25),[P(x*1.05,.5,-.75),P(x*1.2,.12,-.95),P(x*1.12,-.28,-.9),P(x*.85,-.6,-.65)],[.05,.4,.75],faz,1,.035*o);
+    // bıyıklar
+    boru([P(x*.22,0,1.25),P(x*.65,.1,1.35),P(x*.85,-.4,.9),P(x*1.05,-.75,.65)],t=>car([.028,.028],o*(1-t)+.004),[.25,.75,.95],0,()=>1,faz,24,6);
+    // kaş ve elmacık dikenleri
+    for(let i=0;i<4;i++) koni(P(x*(.38+i*.035),.4+i*.02,.55-i*.22),P(x*(.46+i*.04),.55+i*.03,.45-i*.24),P(x*(.5+i*.05),.62+i*.06,.25-i*.26),.045*o,KEMIK,faz);
+    for(let i=0;i<4;i++) koni(P(x*.3,-.54+i*.04,.75-i*.25),P(x*.4,-.7,.66-i*.26),P(x*.46,-.76,.46-i*.27),.045*o,KEMIK,faz);
+    // küçük dişler
+    for(let i=0;i<7;i++){ const z=.6+i*.1, g=.28-i*.022; koni(P(x*g,-.12,z),P(x*g*1.04,-.19,z),P(x*g,-.25,z-.02),.022*o,DIS,faz); }
+    // boynuz halkaları
+    const hb=[P(x*.27,.3,-.1),P(x*.5,.72,-.4),P(x*.62,.9,-.95),P(x*.52,1.22,-1.4)];
+    for(let i=1;i<8;i++){ const t=i/10, a=bez(hb,t-.015), b=bez(hb,t+.015), yari=.13*o*(1-t)+.018*o;
+      boru([a,a.map((v,k)=>v+(b[k]-v)/3),a.map((v,k)=>v+(b[k]-v)*2/3),b],()=>[yari,yari],[.42,.55,.72],0,()=>1,faz,3,12); }
+  }
+  koni(P(0,.22,1.15),P(0,.45,1.15),P(0,.55,.98),.07*o,KEMIK,faz);
+  for(let i=0;i<4;i++) koni(P(0,.45-i*.02,.15-i*.2),P(0,.7,0-i*.22),P(0,.75-i*.05,-.35-i*.23),.07*o,KEMIK,faz);
+}
+function boyun(p,faz){
+  const sal=t=>t*t;
+  boru(p,t=>[.56-.28*t,.54-.27*t],MAVI,4,sal,faz,100,44);
+  const sirt=(t,h)=>{const k=bez(p,t), r=.54-.27*t; return [k[0],k[1]+h*.7,k[2]-r*.9-h];};
+  for(let i=1;i<18;i++){ const a=i/19, b=(i+1)/19, w=[a*a,b*b,a*a];
+    ucgen3(sirt(a,0),sirt(b,0),sirt(a,.34-.14*a),[.05,.42,.78],faz,w); }
+  for(let i=1;i<18;i++){ const t=i/19, k=bez(p,t), r=.54-.27*t;
+    koni([k[0],k[1],k[2]-r*.85],[k[0],k[1]+.12,k[2]-r-.22],[k[0],k[1]+.34,k[2]-r-.28],.1-.04*t,KEMIK,faz,sal(t)); }
+}
+const sol=[[-.6,.3,0],[-3,1,.2],[-1.2,3,-1],[-2.5,3.9,.35]], sag=[[.6,.3,0],[3,1,.2],[1.2,3,-1],[2.5,3.9,.35]], on=[[0,.3,-.4],[0,2.2,-2],[0,3.4,1],[0,5.2,.2]];
+boyun(sol,1); kafa(ekle(sol[3],[0,.1,.15]),.9,1,-.45);
+boyun(sag,3); kafa(ekle(sag[3],[0,.1,.15]),.9,3,.45);
+boyun(on,5);  kafa(ekle(on[3],[0,.1,.15]),1.08,5,.08);
+// gövde ve kuyruk
+boru([[0,-.2,-1],[0,.9,-.6],[0,.9,.1],[0,-.2,.7]],t=>{const s=Math.sin(Math.PI*(.04+t*.92));return [1.5*s,.85*s];},MAVI,1,()=>0,0,30,36);
+boru([[-.8,.2,-.8],[-4,.1,-.5],[-2.8,.1,2.4],[.2,.2,1.8]],t=>[.45*(1-t*.6),.4*(1-t*.6)],MAVI,4,()=>0,0,50,20);
+boru([[.2,.2,1.8],[1.8,.25,1.4],[3,.2,1],[2.9,1.2,.2]],t=>[.18*(1-t)+.01,.16*(1-t)+.01],MAVI,4,()=>0,0,30,14);
+boru([[0,-.4,0],[0,-.3,0],[0,-.15,0],[0,0,0]],t=>{const r=3.8*(1-t*t*.6)+.01;return [r,r*.7];},[.03,.16,.45],5,()=>0,0,8,48);
+
+for(let i=0;i<22;i++){ const a=i/22*Math.PI*2, R=3.45+(i%3)*.18, x=Math.cos(a)*R, z=Math.sin(a)*R, boy=.25+(i*7%5)*.12;
+  koni([x,-.25,z],[x*1.01,boy*.5,z*1.01],[x*1.05,boy,z*1.05],.22+(i%3)*.06,[.04,.1,.24],0,0); }
+for(let i=0;i<60;i++){ const a=i*2.4, R=1.6+(i*13%20)/10; top([Math.cos(a)*R,.15+(i*29%50)/22,Math.sin(a)*R],.025+(i%3)*.012,.025+(i%3)*.012,.025+(i%3)*.012,[.35,.8,1],2,i,.9); }
+const VS=`attribute vec3 p,n,c; attribute vec2 uv; attribute vec3 e;
+uniform float z,yaw,oran; varying vec3 N,C,K; varying vec2 U; varying float M;
+void main(){
+  vec3 q=p; q.x+=sin(z*1.2+e.z)*.22*e.y; q.y+=sin(z*1.7+e.z*2.)*.14*e.y;
+  float co=cos(yaw), si=sin(yaw);
+  mat3 R=mat3(co,0.,-si, 0.,1.,0., si,0.,co), E=mat3(1.,0.,0., 0.,.985,.17, 0.,-.17,.985);
+  vec3 v=E*(R*q-vec3(0.,2.9,0.));
+  N=E*(R*n); C=c; U=uv; M=e.x; K=v;
+  float d=16.-v.z;
+  gl_Position=vec4(v.x*3.9/oran, v.y*3.9, (d-16.)*1.9, d);
+}`;
+const FS=`precision highp float; varying vec3 N,C,K; varying vec2 U; varying float M; uniform float z;
+float h(vec2 a){return fract(sin(dot(a,vec2(12.9,78.2)))*43758.5);}
+void main(){
+  vec3 n=normalize(N), c=C; float parlak=.35;
+  if(M==1.||M==4.){
+    vec2 g=M==4.?vec2(U.x*30.,U.y*7.):vec2(U.x*34.,U.y*11.);
+    float sira=floor(g.y); g.x+=mod(sira,2.)*.5;
+    vec2 f=fract(g)-.5; float d=length(vec2(f.x,f.y*.85+.08));
+    float kenar=smoothstep(.36,.56,d);
+    c*=(.8+h(floor(g))*.55)*(1.-kenar*.7);
+    c+=vec3(.02,.12,.2)*smoothstep(.1,-.4,f.y)*(1.-kenar);
+    n=normalize(n+vec3(f.x,f.y,0.)*.65);
+    c*=.92+.16*h(floor(gl_FragCoord.xy*.5));
+    c+=vec3(.0,.07,.1)*smoothstep(.07,.0,abs(f.x))*(1.-kenar);
+    c=mix(c,c*vec3(.55,.5,.75),smoothstep(.45,.8,sin(U.y*3.1)*sin(U.x*25.)*.5+.5));
+    parlak=.75*(1.-kenar);
+  }
+  if(M==4.){ // karın plakaları
+    float on=smoothstep(.12,.08,abs(U.x-.75));
+    float cizgi=smoothstep(.0,.18,fract(U.y*5.));
+    c=mix(c,vec3(.36,.62,.8)*(.45+.55*cizgi),on);
+  }
+  if(M==3.) c*=.65+.35*smoothstep(.0,.5,fract(U.y*9.));
+  if(M==6.){ c*=.7+.45*abs(sin((U.x+U.y)*14.)); parlak=.2; }
+  if(M==5.){ c*=.8+.35*sin(length(K.xz)*5.-z*2.); parlak=.9; }
+  vec3 L=normalize(vec3(-.5,.8,.6)), V=vec3(0.,0.,1.);
+  float isik=max(dot(n,L),0.);
+  float dolgu=max(dot(n,normalize(vec3(.8,-.1,.3))),0.);
+  float kenarIsik=pow(1.-max(dot(n,V),0.),3.);
+  float spek=pow(max(dot(n,normalize(L+V)),0.),36.);
+  vec3 son=c*(.22+isik*1.15+dolgu*.3)+vec3(.15,.55,1.)*kenarIsik*.55+vec3(.7,.9,1.)*spek*parlak;
+  if(M==2.) son=c*1.15;
+  gl_FragColor=vec4(pow(son,vec3(.85)),1.);
+}`;
+const prog=gl.createProgram();
+for(const [tur,kod] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){
+  const s=gl.createShader(tur); gl.shaderSource(s,kod); gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  gl.attachShader(prog,s);
+}
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(D),gl.STATIC_DRAW);
+[["p",3,0],["n",3,3],["uv",2,6],["c",3,8],["e",3,11]].forEach(([ad,n,bas])=>{const a=gl.getAttribLocation(prog,ad); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,n,gl.FLOAT,false,56,bas*4);});
+const uz=gl.getUniformLocation(prog,"z"), uy=gl.getUniformLocation(prog,"yaw"), uo=gl.getUniformLocation(prog,"oran");
+gl.enable(gl.DEPTH_TEST); gl.clearColor(0,0,0,0);
+let elle=0, tut=null, son=-99;
+const durgun=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function ciz(ms){
+  const z=ms/1000;
+  gl.viewport(0,0,cv.width,cv.height); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(uz,z); gl.uniform1f(uy,Math.sin(z*.45)*.5+elle); gl.uniform1f(uo,cv.width/cv.height);
+  gl.drawArrays(gl.TRIANGLES,0,D.length/14);
+}
+cv.style.touchAction="pan-y"; cv.style.cursor="grab";
+cv.onpointerdown=e=>{tut=e.clientX; cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{ if(tut!==null){ elle+=(e.clientX-tut)*.01; tut=e.clientX; if(durgun) ciz(0); } };
+cv.onpointerup=cv.onpointercancel=()=>tut=null;
+if(durgun) ciz(0);
+else (function dongu(ms=0){ if(!cv.closest("section").hidden && ms-son>=32){ son=ms; ciz(ms); } requestAnimationFrame(dongu); })();
+}
+const yok=()=>{ cv.hidden=true; };
+try{ gl ? hydra3d() : yok(); }catch(h){ console.error(h); yok(); }
+</script>
+</body>
+</html>
