@@ -16,5 +16,6 @@
   "liderler": [],
   "alisverisler": [],
   "rehber": "Minecraft Java Edition'ı aç.\nÇok Oyunculu > Sunucu Ekle'ye bas.\nSunucu adresine IP'yi yapıştır ve bağlan.",
-  "kurallar": "x-ray hileli clientler auto-potion vb. şeyler yasaktır \ndiğer oyuncuların huzurunu bozmak ve küfür etmek yasaktır\n\n"
+  "kurallar": "x-ray hileli clientler auto-potion vb. şeyler yasaktır \ndiğer oyuncuların huzurunu bozmak ve küfür etmek yasaktır\n\n",
+  "api": "https://hydracraft.mertsylmz-123.workers.dev"
 }
