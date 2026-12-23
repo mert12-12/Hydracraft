@@ -15,7 +15,7 @@
 </header>
 <nav class="wrap">
   <a href="#anasayfa">Anasayfa</a><a href="#magaza">Mağaza</a><a href="#rehber">Nasıl Girilir</a>
-  <a href="#kurallar">Kurallar</a><a href="#destek">Başvuru ve Destek</a>
+  <a href="#kurallar">Kurallar</a><a href="#destek">Destek</a><a href="#basvuru">Yetkili Başvurusu</a><a href="#profil" id="profilLink">Giriş / Kayıt</a>
 </nav>
 <main class="wrap">
   <section id="anasayfa">
@@ -27,7 +27,7 @@
       <button class="afis buyuk" id="buyuk"><span><strong id="ad2"></strong><em>IP'yi kopyala</em></span></button>
       <div class="yan">
         <a class="afis magaza" href="#magaza"><span><strong>Mağaza</strong><em>Ürünlere bak</em></span></a>
-        <a class="afis destek" href="#destek"><span><strong>Ekibe katıl</strong><em>Yetkili başvurusu</em></span></a>
+        <a class="afis destek" href="#basvuru"><span><strong>Ekibe katıl</strong><em>Yetkili başvurusu</em></span></a>
       </div>
     </div>
     <a class="afis rehber" href="#rehber"><span><strong>Sunucuya nasıl girilir?</strong><em>Üç adımda bağlan</em></span></a>
@@ -35,11 +35,26 @@
   <section id="magaza"><h1>Mağaza</h1><div id="urunler" class="urunler"></div></section>
   <section id="rehber" class="kart metin"><h1>Sunucuya nasıl girilir?</h1><ol id="rehberListe"></ol></section>
   <section id="kurallar" class="kart metin"><h1>Kurallar</h1><ol id="kuralListe"></ol></section>
-  <section id="destek" class="kart metin"><h1>Başvuru ve destek</h1>
-    <p>Yetkili başvurusu, hata bildirimi ve satın alma soruları için Discord sunucumuzda talep aç.</p>
+  <section id="destek" class="kart metin"><h1>Destek</h1>
+    <p>Hata bildirimi ve satın alma soruları için Discord sunucumuzda talep aç.</p>
     <a class="dugme" id="dc2" target="_blank" rel="noopener" hidden>Discord'a git</a></section>
+  <section id="profil" class="kart metin">
+    <form id="girisForm"><h1>Giriş / Kayıt</h1><p>Oyundaki adın ve şifrenle aynı hesap.</p>
+      <input name="ad" placeholder="Oyuncu adı" required autocomplete="username"><input name="sifre" type="password" placeholder="Şifre" required autocomplete="current-password">
+      <button class="dugme" value="giris">Giriş yap</button> <button class="dugme" value="kayit">Kayıt ol</button></form>
+    <div id="profilim" hidden><h1 id="pAd"></h1><div class="sayilar"><div><b id="pSure"></b>oynama süresi</div><div><b id="pKredi"></b>kredi</div><div><b id="pKayit"></b>kayıt tarihi</div></div><button class="dugme" id="cikis">Çıkış yap</button></div>
+    <p id="hHata" role="status"></p>
+  </section>
+  <section id="basvuru" class="kart metin"><h1>Yetkili başvurusu</h1>
+    <p id="bGiris">Başvurmak için önce <a href="#profil"><b>giriş yap</b></a>.</p>
+    <ul id="bDurum"></ul>
+    <form id="basvuruForm" hidden><input name="yas" placeholder="Yaşın" required maxlength="3"><input name="discord" placeholder="Discord kullanıcı adın" required maxlength="40">
+      <textarea name="deneyim" placeholder="Daha önce yetkililik deneyimin" required maxlength="1000"></textarea>
+      <textarea name="neden" placeholder="Neden seni seçmeliyiz?" required maxlength="1000"></textarea><button class="dugme">Başvuruyu gönder</button></form>
+    <p id="bHata" role="status"></p>
+  </section>
 </main>
 <footer><div class="wrap"><div><b id="ad3"></b><p id="hakkinda"></p><p>Mojang Studios veya Microsoft ile bir bağlantımız yoktur.</p></div><div id="sosyal"></div></div></footer>
-<script src="app.js"></script>
+<script src="app.js"></script><script src="api.js"></script><script src="hesap.js"></script>
 </body>
 </html>

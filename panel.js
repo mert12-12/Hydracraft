@@ -14,7 +14,7 @@ async function gh(yol, govde) {
 const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 const BOLUMLER = [
   ['Genel', [['ad', 'Sunucu adı'], ['duyuru', 'Üstteki duyuru (boşsa görünmez)'], ['hakkinda', 'Alt kısım yazısı', 'uzun'], ['renk', 'Ana renk', 'color']]],
-  ['Minecraft bağlantısı', [['ip', 'Sunucu IP / alan adı'], ['port', 'Sunucu portu', 'number']]],
+  ['Minecraft bağlantısı', [['ip', 'Sunucu IP / alan adı'], ['port', 'Sunucu portu', 'number'], ['api', 'Hesap servisi adresi (Worker linki)']]],
   ['Görseller', [['logo', 'Logo', 'resim'], ['arkaplan', 'Arka plan', 'resim'], ['anaGorsel', 'Büyük ana görsel', 'resim']]],
   ['Sosyal medya (https:// ile)', [['discord', 'Discord davet linki'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok']]],
   ['Yazılar (her satır bir madde)', [['rehber', 'Nasıl girilir', 'uzun'], ['kurallar', 'Kurallar', 'uzun']]]
@@ -42,7 +42,7 @@ function alan(k, ad, tur) {
     };
     d.append(i, not, el('br'), sil);
   } else {
-    i.value = c[k];
+    i.value = c[k] ?? '';
     i.oninput = () => c[k] = tur === 'number' ? Number(i.value) : i.value; d.append(i);
   }
   return d;
