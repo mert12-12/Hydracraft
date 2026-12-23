@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hydracraft</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="duyuru" hidden></div>
+<header class="wrap ust">
+  <button class="ipkutu" id="kopyala"><b id="ip"></b><small id="durum">Durum kontrol ediliyor</small></button>
+  <a class="marka" href="#anasayfa"><img id="logo" alt="" hidden><span id="ad"></span></a>
+  <a class="dc" id="dc" target="_blank" rel="noopener" hidden><b>Discord</b><small>Topluluğa katıl</small></a>
+</header>
+<nav class="wrap">
+  <a href="#anasayfa">Anasayfa</a><a href="#magaza">Mağaza</a><a href="#rehber">Nasıl Girilir</a>
+  <a href="#kurallar">Kurallar</a><a href="#destek">Başvuru ve Destek</a>
+</nav>
+<main class="wrap">
+  <section id="anasayfa">
+    <div class="izgara">
+      <aside>
+        <div class="kart"><h2>Destekçi sıralaması</h2><ol id="liderler"></ol></div>
+        <div class="kart"><h2>Son alışverişler</h2><ul id="alisverisler"></ul></div>
+      </aside>
+      <button class="afis buyuk" id="buyuk"><span><strong id="ad2"></strong><em>IP'yi kopyala</em></span></button>
+      <div class="yan">
+        <a class="afis magaza" href="#magaza"><span><strong>Mağaza</strong><em>Ürünlere bak</em></span></a>
+        <a class="afis destek" href="#destek"><span><strong>Ekibe katıl</strong><em>Yetkili başvurusu</em></span></a>
+      </div>
+    </div>
+    <a class="afis rehber" href="#rehber"><span><strong>Sunucuya nasıl girilir?</strong><em>Üç adımda bağlan</em></span></a>
+  </section>
+  <section id="magaza"><h1>Mağaza</h1><div id="urunler" class="urunler"></div></section>
+  <section id="rehber" class="kart metin"><h1>Sunucuya nasıl girilir?</h1><ol id="rehberListe"></ol></section>
+  <section id="kurallar" class="kart metin"><h1>Kurallar</h1><ol id="kuralListe"></ol></section>
+  <section id="destek" class="kart metin"><h1>Başvuru ve destek</h1>
+    <p>Yetkili başvurusu, hata bildirimi ve satın alma soruları için Discord sunucumuzda talep aç.</p>
+    <a class="dugme" id="dc2" target="_blank" rel="noopener" hidden>Discord'a git</a></section>
+</main>
+<footer><div class="wrap"><div><b id="ad3"></b><p id="hakkinda"></p><p>Mojang Studios veya Microsoft ile bir bağlantımız yoktur.</p></div><div id="sosyal"></div></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

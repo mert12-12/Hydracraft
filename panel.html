@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yönetim Paneli</title><link rel="stylesheet" href="style.css">
+<style>
+body{display:block;padding-bottom:90px}.p{width:min(720px,100% - 28px);margin:20px auto;display:grid;gap:14px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #c5ccc6;border-radius:8px;background:#fff}
+input[type=color]{height:44px;padding:3px}textarea{min-height:100px}
+.satir{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;padding:8px 0;border-bottom:1px solid #eee}
+.kaydet{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;text-align:center;box-shadow:0 -2px 10px #0002}
+pre{white-space:pre-wrap;background:#17231f;color:#d8efe5;padding:12px;border-radius:8px;margin-top:10px;min-height:44px}
+.iki{background:#e3e8e3;color:var(--yazi);margin-top:8px}
+</style>
+</head>
+<body>
+<form class="p kart" id="giris"><h1>Yönetim Paneli</h1>
+<label>GitHub kullanıcı adı</label><input id="sahip" required autocapitalize="off">
+<label>Depo (repository) adı</label><input id="depo" required autocapitalize="off">
+<label>GitHub anahtarı (token)</label><input type="password" id="token" required>
+<label><input type="checkbox" id="hatirla" style="width:auto"> Bu cihazda beni hatırla</label>
+<button class="dugme">Giriş yap</button><p id="ghata"></p></form>
+<div id="panel" hidden>
+  <div class="p" id="alanlar"></div>
+  <div class="p"><button class="dugme iki" id="cikis">Çıkış yap ve anahtarı bu cihazdan sil</button></div>
+  <div class="kaydet"><button class="dugme" id="kaydet">Değişiklikleri kaydet</button> <a href="./" target="_blank">Siteyi aç</a> <span id="bilgi"></span></div>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>
