@@ -58,6 +58,7 @@ footer{border-top:1px solid var(--cerceve);margin-top:72px;padding:36px 0 24px;c
 @media(max-width:1020px){#menuAc{display:block}nav{display:none;position:absolute;top:100%;left:-16px;right:-16px;background:var(--kart);border-bottom:1px solid var(--cerceve);padding:12px 16px 18px;flex-direction:column;align-items:stretch;max-height:80vh;overflow-y:auto}nav.acik{display:flex}.hesapnav{margin:8px 0}.hesapnav>*{flex:1;text-align:center}}
 @media(max-width:800px){.hero .wrap,.smp,.iki{grid-template-columns:1fr}.hero .wrap{padding:36px 0}.ejder{order:-1;max-height:230px}.dortlu{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr}}
 @media(max-width:480px){.dortlu{grid-template-columns:1fr}}
+.urunfoto{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--koyu);border-radius:10px}td .urunfoto{width:90px}
 /* yönetim paneli */
 .panel{width:min(980px,100% - 24px);margin:20px auto 60px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.sekmeler{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.sekmeler button{padding:8px 14px;border:1px solid var(--cerceve);border-radius:10px;white-space:nowrap;font-weight:600}.sekmeler button.secili{background:var(--mavi);border-color:var(--mavi)}
 .panel .kart{overflow-x:auto}.panel h2{font-size:20px}.panel label{display:block;font-weight:600;font-size:13px;margin:8px 0 4px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--cerceve);vertical-align:top}td .dugme{margin:2px;padding:5px 11px}

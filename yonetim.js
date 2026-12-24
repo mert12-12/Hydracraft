@@ -5,25 +5,38 @@ const alan = (etiket, ozellik, uzun) => { const i = el(uzun ? 'textarea' : 'inpu
 const yap = async (yol, veri) => { await api(yol, veri); await ciz(); };
 
 // Fotoğrafı tarayıcıda küçültür
-async function kucult(dosya, logo) {
+async function kucult(dosya, logo, enBuyuk) {
   if (!/^image\/(png|jpeg|webp)$/.test(dosya.type)) throw new Error('PNG, JPG veya WEBP seç.');
   const r = await createImageBitmap(dosya);
-  for (let en = logo ? 520 : 1600; en >= 240; en = Math.floor(en * .8)) {
+  for (let en = enBuyuk || (logo ? 520 : 1600); en >= 240; en = Math.floor(en * .8)) {
     const o = Math.min(1, en / Math.max(r.width, r.height)), c = el('canvas', { width: Math.round(r.width * o), height: Math.round(r.height * o) });
     c.getContext('2d').drawImage(r, 0, 0, c.width, c.height);
-    const v = logo ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .82);
+    let v = logo || (enBuyuk && dosya.type === 'image/png') ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .82);
+    if (!logo && v.length > 850000) v = c.toDataURL('image/jpeg', .82);
     if (v.length <= 850000) return v;
   }
   throw new Error('Fotoğraf küçültülemedi.');
 }
 
+// Mağaza ürünü ya da VIP paketi için fotoğraf seç / sil
+function fotoAlani(id, foto) {
+  const sec = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp' });
+  sec.onchange = async () => { try { $('hata').textContent = ''; await yap('foto-ekle', { tur: 'urun', aciklama: id, veri: await kucult(sec.files[0], false, 800) }); } catch (e) { $('hata').textContent = e.message; } };
+  const kutu = el('div', {}, el('label', { textContent: foto ? 'Fotoğrafı değiştir' : 'Fotoğraf ekle' }), sec);
+  if (foto) {
+    const r = el('img', { className: 'urunfoto', alt: '' }); r.style.maxWidth = '220px';
+    api('foto/' + foto).then(x => r.src = x.veri);
+    kutu.prepend(r); kutu.append(' ', dugme('Fotoğrafı sil', () => yap('foto-sil', { id: foto })));
+  }
+  return kutu;
+}
 const SAYFA = {
   async 'VIP paketleri'() {
     const d = await api('icerik');
     const form = v => {
       const [a, ad] = alan('Paket adı', { value: v.ad || '' }), [b, fiyat] = alan('Fiyat (kredi)', { type: 'number', min: 0, value: v.fiyat ?? 0 });
       const [c, oz] = alan('Özellikler (her satıra bir tane)', { value: v.ozellikler || '' }, true), [k, komut] = alan('Konsol komutu, örnek: lp user {oyuncu} parent add vip', { value: v.komut || '' });
-      return kart(v.id ? v.ad : 'Yeni paket', a, b, c, k,
+      return kart(v.id ? v.ad : 'Yeni paket', a, b, c, k, v.id ? fotoAlani(v.id, v.foto) : el('p', { textContent: 'Fotoğraf, paketi kaydettikten sonra eklenir.' }),
         el('p', { textContent: fiyat.value > 0 && komut.value ? 'Satışta.' : 'Sitede "Yakında" görünür: fiyat 0\'dan büyük ve komut dolu olmalı.' }),
         dugme('Kaydet', () => yap('vip-kaydet', { id: v.id, ad: ad.value, fiyat: Number(fiyat.value), ozellikler: oz.value, komut: komut.value })), ' ',
         ...(v.id ? [dugme('Sil', async () => { if (confirm(v.ad + ' silinsin mi?')) await yap('vip-sil', { id: v.id }); })] : []));
@@ -94,15 +107,18 @@ const SAYFA = {
     return [kart(`Oyuncular (${d.oyuncular.length})`, ara, t)];
   },
   async 'Mağaza'() {
-    const d = await api('oyuncular');
+    const d = await api('oyuncular'), ic = await api('icerik'), m = ic.satis;
+    const acik = el('input', { type: 'checkbox', checked: m.acik });
+    const [a, metin] = alan('Cümle ({oyuncu}, {urun}, {link} yerleri otomatik dolar)', { value: m.metin }, true), [b, link] = alan('Site linki (boşsa sitenin adresi kullanılır)', { value: m.link, placeholder: m.adres || 'https://siteadresin.com' });
+    const mesaj = kart('Oyundaki satış mesajı', el('label', {}, acik, ' Mesaj açık'), a, b, el('p', {}, dugme('Kaydet', () => yap('satis-kaydet', { acik: acik.checked, metin: metin.value, link: link.value }))));
     const yeni = el('form', {}, ...[['ad', 'Ürün adı'], ['aciklama', 'Açıklama'], ['fiyat', 'Fiyat (kredi)'], ['komut', 'Konsol komutu: give {oyuncu} diamond 5']].map(([n, p]) => el('input', { name: n, placeholder: p, required: n !== 'aciklama' })), el('button', { className: 'dugme', textContent: 'Ürün ekle' }));
     yeni.onsubmit = async e => { e.preventDefault(); try { $('hata').textContent = ''; await yap('urun-ekle', Object.fromEntries(new FormData(yeni))); } catch (x) { $('hata').textContent = x.message; } };
-    const ut = el('table', {}, satir('th', 'Ürün', 'Fiyat', 'Komut', ''));
-    d.urunler.forEach(u => ut.append(satir('td', u.ad, String(u.fiyat), u.komut, dugme('Sil', () => yap('urun-sil', { id: u.id })))));
+    const ut = el('table', {}, satir('th', 'Fotoğraf', 'Ürün', 'Fiyat', 'Komut', ''));
+    d.urunler.forEach(u => ut.append(satir('td', fotoAlani(u.id, ic.urunResim[u.id]), u.ad, String(u.fiyat), u.komut, dugme('Sil', () => yap('urun-sil', { id: u.id })))));
     const st = el('table', {}, satir('th', 'Oyuncu', 'Eşya', 'Durum', ''));
     d.sandik.forEach(x => st.append(satir('td', x.k, x.ad, x.durum, el('div', {}, dugme('Sandığa geri koy', async () => { if (confirm('Eşya tekrar etkinleştirilebilir olacak. Emin misin?')) await yap('sandik-islem', { id: x.id, islem: 'geri' }); }), dugme('Sil', async () => { if (confirm('Silinsin mi?')) await yap('sandik-islem', { id: x.id, islem: 'sil' }); })))));
     const miktar = el('input', { type: 'number', min: 0, max: 1000, value: d.odul || 1 });
-    return [kart('Mağaza ürünleri', yeni, ut), kart('Sandık kayıtları', st),
+    return [mesaj, kart('Mağaza ürünleri', yeni, ut), kart('Sandık kayıtları', st),
       kart('Oynadıkça kredi', el('p', { textContent: d.odul ? `Açık: her 30 dakikada ${d.odul} kredi.` : 'Kapalı.' }), miktar, ' ', dugme(d.odul ? 'Kaydet' : 'Aç', () => yap('odul', { miktar: Number(miktar.value) })), ' ', ...(d.odul ? [dugme('Kapat', () => yap('odul', { miktar: 0 }))] : []))];
   },
   async 'Sistem'() {

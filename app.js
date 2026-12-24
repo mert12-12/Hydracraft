@@ -78,6 +78,13 @@ function vipler(l) {
   if (!l.length) $('vipler').append(el('p', 'VIP paketleri yakında.', 'bosfoto'));
 }
 
+// Ürün fotoğrafı (yoksa hiçbir şey eklenmez)
+function urunResmi(kart, id, veriAl) {
+  if (!id) return;
+  const r = el('img', undefined, 'urunfoto'); r.alt = ''; kart.prepend(r);
+  veriAl(id).then(v => r.src = v).catch(() => r.remove());
+}
+
 function galeri(l, veriAl) {
   if (!l.length) return $('fotolar').replaceChildren(el('div', 'Sunucu fotoğrafları yakında burada olacak.', 'bosfoto'));
   $('fotolar').replaceChildren(...l.map(f => {
@@ -99,7 +106,9 @@ function galeri(l, veriAl) {
   let a = temel;
   try {
     const s = await servis('site');
+    const resimAl = async id => (await servis('foto/' + id)).veri;
     a = { ...temel, ...s.ayar }; doldur(a); vipler(s.vip);
+    s.vip.forEach((v, i) => urunResmi($('vipler').children[i], v.foto, resimAl));
     galeri(s.foto, async id => (await servis('foto/' + id)).veri);
     const logo = s.logo ? (await servis('foto/' + s.logo)).veri : null;
     if (logo) document.querySelectorAll('img.logo').forEach(i => i.src = logo);

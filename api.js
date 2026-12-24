@@ -2,7 +2,7 @@
 const apiKur = (kutu, depo) => {
   let taban;
   return async (yol, veri) => {
-    if (!taban) taban = fetch('config.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(c => (c.api || '').trim().replace(/\/+$/, ''));
+    if (!taban) taban = fetch('config.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => ({})).then(c => (c.api || 'https://hydracraft.mertsylmz-123.workers.dev').trim().replace(/\/+$/, ''));
     const adres = await taban;
     if (!/^https?:\/\//.test(adres)) throw new Error('Hesap servisi adresi henüz ayarlanmadı.');
     let t = ''; try { t = depo.getItem(kutu) || ''; } catch {}

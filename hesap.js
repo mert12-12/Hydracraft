@@ -25,6 +25,7 @@
       const d = el('button', 'Satın al'); d.className = 'dugme'; d.onclick = () => window.satinAl(u, d);
       const f = el('span', u.fiyat + ' kredi'); f.className = 'fiyat';
       k.append(el('h2', u.ad), el('p', u.aciklama), f, d); $('urunler').append(k);
+      urunResmi(k, u.foto, async id => (await servis('foto/' + id)).veri);
     });
   }
   async function sandik() {
@@ -37,6 +38,7 @@
       d.className = 'dugme'; d.disabled = x.durum !== 'bekliyor';
       d.onclick = async () => { d.disabled = true; try { await istek('etkinlestir', { id: x.id }); await sandik(); } catch (e) { hataYaz(e.message); } };
       k.append(d); $('esyalar').append(k);
+      urunResmi(k, x.foto, async id => (await servis('foto/' + id)).veri);
     });
   }
   async function yenile() {
