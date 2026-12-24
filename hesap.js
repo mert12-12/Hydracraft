@@ -7,20 +7,22 @@
   const hataYaz = m => document.querySelectorAll('.hata').forEach(x => x.textContent = m);
   let ben = {};
   const perde = a => $('perde').hidden = !a;
+  // VIP ve mağaza ürünleri aynı yoldan satın alınır
+  window.satinAl = async (u, dugme) => {
+    if (!ben.ad) return void (location.hash = 'giris');
+    if (!confirm(`${u.ad}: ${u.fiyat} kredi. Satın alınsın mı?`)) return;
+    dugme.disabled = true;
+    const yaz = m => document.querySelectorAll('.mBilgi').forEach(x => x.textContent = m);
+    try { await istek('satinal', { id: u.id, fiyat: u.fiyat }); await yenile(); yaz(u.ad + ' sandığına eklendi.'); bildir(u.ad + ' sandığına eklendi'); }
+    catch (x) { yaz(x.message); bildir(x.message); }
+    dugme.disabled = false;
+  };
   async function urunler() {
     const l = await servis('urunler'); $('urunler').textContent = '';
     if (!l.length) return $('urunler').append(el('p', 'Mağazaya henüz ürün eklenmedi.'));
     l.forEach(u => {
       const k = el('div', ''); k.className = 'kart';
-      const d = el('button', 'Satın al'); d.className = 'dugme';
-      d.onclick = async () => {
-        if (!ben.ad) return void (location.hash = 'giris');
-        if (!confirm(`${u.ad}: ${u.fiyat} kredi. Satın alınsın mı?`)) return;
-        d.disabled = true;
-        try { await istek('satinal', { id: u.id, fiyat: u.fiyat }); $('mBilgi').textContent = u.ad + ' sandığına eklendi.'; await yenile(); }
-        catch (x) { $('mBilgi').textContent = x.message; }
-        d.disabled = false;
-      };
+      const d = el('button', 'Satın al'); d.className = 'dugme'; d.onclick = () => window.satinAl(u, d);
       const f = el('span', u.fiyat + ' kredi'); f.className = 'fiyat';
       k.append(el('h2', u.ad), el('p', u.aciklama), f, d); $('urunler').append(k);
     });
@@ -78,6 +80,6 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') perde(false); });
   $('cCikis').onclick = () => $('cikis').click();
   setInterval(() => { if (location.hash === '#sandik' && ben.ad && !document.hidden) sandik().catch(() => {}); }, 15000);
-  addEventListener('hashchange', () => { hataYaz(''); $('mBilgi').textContent = ''; $('bHata').textContent = ''; guncelle(); });
+  addEventListener('hashchange', () => { hataYaz(''); document.querySelectorAll('.mBilgi').forEach(x => x.textContent = ''); $('bHata').textContent = ''; guncelle(); });
   guncelle();
 })();
