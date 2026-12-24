@@ -21,7 +21,12 @@ async function ciz() {
   d.urunler.forEach(u => ut.append(satir('td', u.ad, String(u.fiyat), u.komut, dugme('Sil', () => yap('urun-sil', { id: u.id })))));
   const st = el('table', {}, satir('th', 'Oyuncu', 'Eşya', 'Durum', ''));
   d.sandik.forEach(x => st.append(satir('td', x.k, x.ad, x.durum, el('div', {}, dugme('Sandığa geri koy', async () => { if (confirm('Eşya tekrar etkinleştirilebilir olacak. Emin misin?')) await yap('sandik-islem', { id: x.id, islem: 'geri' }); }), dugme('Sil', async () => { if (confirm('Silinsin mi?')) await yap('sandik-islem', { id: x.id, islem: 'sil' }); })))));
+  const miktar = el('input', { type: 'number', min: 0, max: 1000, value: d.odul || 1 });
   kok.append(
+    el('div', { className: 'kart' }, el('h2', { textContent: 'Oynadıkça kredi' }),
+      el('p', { textContent: d.odul ? `Açık: her 30 dakikada ${d.odul} kredi.` : 'Kapalı.' }), miktar,
+      dugme(d.odul ? 'Kaydet' : 'Aç', () => yap('odul', { miktar: Number(miktar.value) })), ' ',
+      ...(d.odul ? [dugme('Kapat', () => yap('odul', { miktar: 0 }))] : [])),
     el('div', { className: 'kart' }, el('h2', { textContent: 'Mağaza ürünleri' }), yeni, ut),
     el('div', { className: 'kart' }, el('h2', { textContent: 'Sandık kayıtları' }), st),
     el('div', { className: 'kart' }, el('h2', { textContent: 'Yetkili başvuruları' }), b),
