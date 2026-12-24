@@ -3,7 +3,7 @@ const el = (t, metin, sinif) => { const e = document.createElement(t); if (metin
 
 function sayfa() {
   const h = location.hash.slice(1);
-  const id = ['magaza', 'rehber', 'kurallar', 'destek', 'giris', 'kayit', 'profil', 'basvuru'].includes(h) ? h : 'anasayfa';
+  const id = ['magaza', 'rehber', 'kurallar', 'destek', 'giris', 'kayit', 'profil', 'basvuru', 'sandik'].includes(h) ? h : 'anasayfa';
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('acik', s.id === id));
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('secili', a.hash === '#' + id));
   scrollTo(0, 0);
@@ -45,14 +45,6 @@ function liste(id, dizi, alt) {
   liste('alisverisler', c.alisverisler, o => o.not || '');
   for (const [id, m] of [['rehberListe', c.rehber], ['kuralListe', c.kurallar]])
     m.split('\n').filter(s => s.trim()).forEach(s => $(id).append(el('li', s)));
-  if (!c.urunler.length) $('urunler').append(el('p', 'Mağazaya henüz ürün eklenmedi.', 'kart'));
-  c.urunler.forEach(u => {
-    const k = el('div', '', 'kart');
-    k.append(el('h2', u.ad), el('p', u.aciklama), el('span', u.fiyat, 'fiyat'));
-    if (c.discord) { const a = el('a', "Discord'dan satın al", 'dugme'); a.href = c.discord; a.target = '_blank'; a.rel = 'noopener'; k.append(a); }
-    $('urunler').append(k);
-  });
-
   const durum = async () => {
     try {
       const d = await (await fetch('https://api.mcsrvstat.us/3/' + encodeURIComponent(adres))).json();

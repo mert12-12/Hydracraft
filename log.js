@@ -1,6 +1,6 @@
 async function ciz() {
   const l = (await api('loglar')).reverse(), kok = $('icerik'); kok.textContent = '';
-  const tur = el('select', {}, ...['hepsi', 'kayit', 'giris', 'hatali-giris', 'basvuru', 'yonetim'].map(x => el('option', { textContent: x })));
+  const tur = el('select', {}, ...['hepsi', 'kayit', 'giris', 'hatali-giris', 'basvuru', 'satinalma', 'teslim', 'yonetim'].map(x => el('option', { textContent: x })));
   const ara = el('input', { placeholder: 'Oyuncu ara' });
   const t = el('table');
   const doldur = () => {

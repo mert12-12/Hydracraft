@@ -15,7 +15,15 @@ async function ciz() {
       dugme('Sıfırla', async () => { if (confirm(o.ad + ': kredi ve süre sıfırlansın mı?')) await islem('sifirla'); }),
       dugme('Sil', async () => { if (confirm(o.ad + ' hesabı silinsin mi?')) await islem('sil'); }))));
   });
+  const yeni = el('form', {}, ...[['ad', 'Ürün adı'], ['aciklama', 'Açıklama'], ['fiyat', 'Fiyat (kredi)'], ['komut', 'Konsol komutu, örnek: give {oyuncu} diamond 5']].map(([n, p]) => el('input', { name: n, placeholder: p, required: n !== 'aciklama' })), el('button', { className: 'dugme', textContent: 'Ürün ekle' }));
+  yeni.onsubmit = async e => { e.preventDefault(); try { $('hata').textContent = ''; await yap('urun-ekle', Object.fromEntries(new FormData(yeni))); } catch (x) { $('hata').textContent = x.message; } };
+  const ut = el('table', {}, satir('th', 'Ürün', 'Fiyat', 'Komut', ''));
+  d.urunler.forEach(u => ut.append(satir('td', u.ad, String(u.fiyat), u.komut, dugme('Sil', () => yap('urun-sil', { id: u.id })))));
+  const st = el('table', {}, satir('th', 'Oyuncu', 'Eşya', 'Durum', ''));
+  d.sandik.forEach(x => st.append(satir('td', x.k, x.ad, x.durum, el('div', {}, dugme('Sandığa geri koy', async () => { if (confirm('Eşya tekrar etkinleştirilebilir olacak. Emin misin?')) await yap('sandik-islem', { id: x.id, islem: 'geri' }); }), dugme('Sil', async () => { if (confirm('Silinsin mi?')) await yap('sandik-islem', { id: x.id, islem: 'sil' }); })))));
   kok.append(
+    el('div', { className: 'kart' }, el('h2', { textContent: 'Mağaza ürünleri' }), yeni, ut),
+    el('div', { className: 'kart' }, el('h2', { textContent: 'Sandık kayıtları' }), st),
     el('div', { className: 'kart' }, el('h2', { textContent: 'Yetkili başvuruları' }), b),
     el('div', { className: 'kart' }, el('h2', { textContent: `Oyuncular (${d.oyuncular.length})` }), ara, t),
     el('div', { className: 'kart' }, el('h2', { textContent: 'Her şeyi sıfırla' }), dugme('Tüm hesapları sil', async () => { const s = prompt('Tüm hesaplar, başvurular ve loglar silinecek. Onaylamak için SIFIRLA yaz:'); if (s !== null) await yap('hepsini-sifirla', { onay: s }); })));

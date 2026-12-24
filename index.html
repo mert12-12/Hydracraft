@@ -15,7 +15,7 @@
 </header>
 <nav class="wrap">
   <a href="#anasayfa">Anasayfa</a><a href="#magaza">Mağaza</a><a href="#rehber">Nasıl Girilir</a>
-  <a href="#kurallar">Kurallar</a><a href="#destek">Destek</a><a href="#basvuru">Yetkili Başvurusu</a><span class="hesapnav"><a href="#giris" id="nGiris">Giriş Yap</a><a href="#kayit" id="nKayit">Kayıt Ol</a><a href="#profil" id="nProfil" hidden>Profilim</a></span>
+  <a href="#kurallar">Kurallar</a><a href="#destek">Destek</a><a href="#basvuru">Yetkili Başvurusu</a><span class="hesapnav"><a href="#giris" id="nGiris">Giriş Yap</a><a href="#kayit" id="nKayit">Kayıt Ol</a><button id="nProfil" hidden>Profilim</button></span>
 </nav>
 <main class="wrap">
   <section id="anasayfa">
@@ -32,7 +32,7 @@
     </div>
     <a class="afis rehber" href="#rehber"><span><strong>Sunucuya nasıl girilir?</strong><em>Üç adımda bağlan</em></span></a>
   </section>
-  <section id="magaza"><h1>Mağaza</h1><div id="urunler" class="urunler"></div></section>
+  <section id="magaza"><h1>Mağaza</h1><p id="mBilgi" role="status"></p><div id="urunler" class="urunler"></div></section>
   <section id="rehber" class="kart metin"><h1>Sunucuya nasıl girilir?</h1><ol id="rehberListe"></ol></section>
   <section id="kurallar" class="kart metin"><h1>Kurallar</h1><ol id="kuralListe"></ol></section>
   <section id="destek" class="kart metin"><h1>Destek</h1>
@@ -47,6 +47,7 @@
     <label>Şifre (en az 6 karakter)<input name="sifre" type="password" required minlength="6" maxlength="72" autocomplete="new-password"></label>
     <label>Şifre tekrar<input name="tekrar" type="password" required autocomplete="new-password"></label>
     <button class="dugme">Hesap oluştur</button><p class="hata" role="status"></p><p class="alt">Zaten hesabın var mı? <a href="#giris">Giriş yap</a></p></form></section>
+  <section id="sandik"><h1>Sandığım</h1><p>Etkinleştirdiğin eşya, oyunda girişliyken birkaç saniye içinde hesabına gelir.</p><p class="hata"></p><div id="esyalar" class="urunler"></div></section>
   <section id="profil">
     <div id="profilim" hidden>
       <div class="kart pbas"><i id="pHarf"></i><div><h1 id="pAd"></h1><span id="pKaynak"></span></div><button class="dugme" id="cikis">Çıkış yap</button></div>
@@ -64,6 +65,11 @@
     <p id="bHata" role="status"></p>
   </section>
 </main>
+<div id="perde" hidden><aside id="cekmece" aria-label="Hesap menüsü">
+  <div class="cbas"><i id="cHarf"></i><b id="cAd"></b><button id="cCikis">Çıkış yap</button></div>
+  <small>ÖZET</small><div class="ikili"><div><b id="cKredi"></b>Kredi</div><div><b id="cSure"></b>Oynama süresi</div></div>
+  <small>HESABIM</small><div class="ikili"><a href="#profil">Profilim</a><a href="#sandik">Sandık</a><a href="#magaza">Mağaza</a><a href="#basvuru">Başvuru</a></div>
+</aside></div>
 <footer><div class="wrap"><div><b id="ad3"></b><p id="hakkinda"></p><p>Mojang Studios veya Microsoft ile bir bağlantımız yoktur.</p></div><div id="sosyal"></div></div></footer>
 <script src="app.js"></script><script src="api.js"></script><script src="hesap.js"></script>
 </body>

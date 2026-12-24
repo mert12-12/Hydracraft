@@ -20,7 +20,6 @@ const BOLUMLER = [
   ['Yazılar (her satır bir madde)', [['rehber', 'Nasıl girilir', 'uzun'], ['kurallar', 'Kurallar', 'uzun']]]
 ];
 const LISTELER = [
-  ['urunler', 'Mağaza ürünleri', { ad: 'Ürün adı', fiyat: 'Fiyat', aciklama: 'Açıklama' }],
   ['liderler', 'Destekçi sıralaması', { ad: 'Oyuncu adı', not: 'Not' }],
   ['alisverisler', 'Son alışverişler', { ad: 'Oyuncu adı', not: 'Aldığı ürün' }]
 ];
