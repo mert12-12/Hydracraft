@@ -3,7 +3,7 @@ const el = (t, metin, sinif) => { const e = document.createElement(t); if (metin
 
 function sayfa() {
   const h = location.hash.slice(1);
-  const id = ['magaza', 'rehber', 'kurallar', 'destek', 'profil', 'basvuru'].includes(h) ? h : 'anasayfa';
+  const id = ['magaza', 'rehber', 'kurallar', 'destek', 'giris', 'kayit', 'profil', 'basvuru'].includes(h) ? h : 'anasayfa';
   document.querySelectorAll('main>section').forEach(s => s.classList.toggle('acik', s.id === id));
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('secili', a.hash === '#' + id));
   scrollTo(0, 0);

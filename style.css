@@ -40,3 +40,9 @@ footer b{color:var(--yazi)}footer p{max-width:420px;margin-top:6px}#sosyal{displ
 .destek{background-image:url(destek.svg)}.rehber{background-image:url(rehber.svg)}
 form input,form textarea{display:block;width:100%;max-width:460px;font:inherit;padding:10px 12px;margin-bottom:10px;border:1px solid #c5ccc6;border-radius:8px}
 form textarea{min-height:110px}.sayilar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}.sayilar div{background:var(--zemin);border-radius:10px;padding:12px 18px;min-width:150px}.sayilar b{display:block;font-size:22px}
+.hesapnav{margin-left:auto;display:flex;gap:6px}#nGiris{border:2px solid var(--renk);color:var(--renk)}#nKayit,#nProfil{background:var(--renk);color:#fff}#nGiris.secili{background:var(--renk);color:#fff}
+.giriskart{max-width:420px;margin:12px auto;padding:30px;border-top:6px solid var(--renk);text-align:center}.giriskart.yeni{border-top-color:#d99a2b}.yeni .dugme{background:#b97d16}
+.giriskart label{display:block;text-align:left;font-weight:700;font-size:14px;margin-top:14px}.giriskart input{max-width:none;margin:5px 0 0;background:#f6f7f5}.giriskart .dugme{width:100%;border:0;margin-top:20px;padding:12px}
+.alt{margin-top:12px;font-size:14px}.alt a{color:var(--renk);font-weight:700}.hata{color:#b3261e;font-weight:700;margin-top:10px}
+.pbas{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--renk);color:#fff}.pbas i{width:76px;height:76px;border-radius:12px;background:#fff;color:var(--renk);display:grid;place-items:center;font:800 40px 'Bricolage Grotesque',system-ui;font-style:normal}.pbas h1{margin:0}.pbas .dugme{margin-left:auto;background:#fff;color:var(--yazi);border:0}
+#profil .sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:14px 0}#profil .sayilar .kart{background:#fff;border-radius:14px}#profil .sayilar small{display:block;font-size:13px}#profil ul{list-style:none}
