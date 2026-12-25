@@ -2,93 +2,107 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hydracraft · SMP Minecraft Sunucusu</title>
+<title>Hydracraft · Minecraft Sunucusu</title>
 <link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<div id="duyuru" hidden></div>
+<div id="duyuru" data-k="duyuru" hidden></div>
 <header class="ust"><div class="wrap">
-  <a class="marka" href="#anasayfa"><img class="logo" src="logo.png" alt=""><span class="sad">Hydracraft</span></a>
+  <a class="marka" href="#" data-k="logo ad"><img class="logo" src="logo.png" alt=""><span class="sad">Hydracraft</span></a>
   <button id="menuAc" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
   <nav id="menu">
-    <a href="#smp">SMP</a><a href="#kurallar">Kurallar</a><a href="#magaza">Mağaza</a><a href="#galeri">Fotoğraflar</a><a href="#basvuru">Başvuru</a>
-    <span class="hesapnav"><a href="#giris" id="nGiris">Giriş Yap</a><a href="#kayit" id="nKayit">Kayıt Ol</a><button id="nProfil" hidden>Profilim</button></span>
-    <a class="dugme discord dlink" href="#destek">Discord'a Katıl</a>
+    <a href="#magaza" data-m="magaza"></a><a href="#kredi" data-m="kredi"></a><a href="#sandik" data-m="sandik"></a><a href="#siralama" data-m="siralama"></a>
+    <a href="#wiki" data-m="wiki"></a><a href="#nasil" data-m="nasil"></a><a href="#destek" data-m="destek"></a><a href="#basvuru" data-m="basvuru"></a>
+    <span class="hesapnav"><a href="#sepet" class="sepetdugme">Sepet <b id="sepetSayi">0</b></a><a href="#giris" id="nGiris">Giriş Yap</a><a href="#kayit" id="nKayit" class="dolu">Kayıt Ol</a><a href="#profil" id="nProfil" class="dolu" hidden></a></span>
   </nav>
 </div></header>
+
 <main>
-<div id="anasayfa">
-  <section class="hero"><div class="wrap">
-    <div>
-      <span class="rozet"><i id="nokta"></i><span id="durum">Sunucu durumu kontrol ediliyor</span></span>
-      <h1 id="slogan">Kendi dünyanı kur, birlikte hayatta kal.</h1>
-      <p id="aciklama">Hydracraft, arkadaşlarınla uzun soluklu oynayabileceğin bir SMP sunucusu.</p>
-      <button class="ipkutu" id="ipKutu"><span><small>Sunucu adresi</small><b id="ip">…</b></span><em>Kopyala</em></button>
-      <p class="surum">Sürüm: <b id="surum">1.21.11 (Java)</b></p>
-      <div class="eylem"><a class="dugme" href="#magaza">Mağazaya git</a><a class="dugme cizgi dlink" href="#destek">Discord</a></div>
-    </div>
+<section data-sayfa="">
+  <div class="hero" data-k="arkaplan"><div class="wrap">
     <img class="ejder logo" src="logo.png" alt="Hydracraft logosu">
-  </div></section>
+    <h1 data-k="slogan" data-yaz="slogan"></h1>
+    <p data-k="aciklama" data-yaz="aciklama"></p>
+    <div class="adresler">
+      <button class="ipkutu" data-kopya="java" data-k="ip port"><small data-yaz="surum" data-k="surum"></small><b id="ipJava"></b><em>Kopyala</em></button>
+      <button class="ipkutu" data-kopya="bedrock" id="bedrockKutu" data-k="bedrockPort" hidden><small>Bedrock</small><b id="ipBedrock"></b><em>Kopyala</em></button>
+    </div>
+    <p class="durum"><i id="nokta"></i><span id="durum">Sunucu durumu kontrol ediliyor</span></p>
+  </div></div>
+  <div class="wrap">
+    <div class="hizlikartlar">
+      <a class="hk" href="#magaza" data-h="magaza"></a><a class="hk" href="#kredi" data-h="kredi"></a><a class="hk" href="#siralama" data-h="siralama"></a>
+      <a class="hk" href="#sandik" data-h="sandik"></a><a class="hk" href="#destek" data-h="destek"></a><a class="hk" href="#basvuru" data-h="basvuru"></a>
+    </div>
+    <div class="topluluk">
+      <div><h2 data-yaz="topluluk" data-k="topluluk"></h2><p data-yaz="toplulukYazi" data-k="toplulukYazi"></p><div class="sosyal" data-k="discord youtube instagram tiktok"></div></div>
+      <a class="discordkart dlink" data-k="discord" hidden><b id="dcUye">Discord</b><span id="dcCevrimici">Sunucumuza katıl</span><em>Katıl</em></a>
+    </div>
+    <div id="galeriBolum"><h2 data-yaz="galeriBaslik" data-k="galeriBaslik"></h2><div id="fotolar" class="fotolar"></div></div>
+  </div>
+</section>
 
-  <section id="smp" class="wrap bolum"><h2>SMP: tek dünya, herkes bir arada</h2>
-    <div class="smp kart"><p id="mekanik"></p><dl><div><dt>Zorluk</dt><dd id="zorluk"></dd></div><div><dt>Ekonomi</dt><dd id="ekonomi"></dd></div></dl></div>
-  </section>
+<section data-sayfa="magaza" class="wrap sayfa">
+  <h1 data-yaz="magazaBaslik" data-k="magazaBaslik"></h1><p class="alt2" data-yaz="magazaYazi" data-k="magazaYazi"></p>
+  <div id="kategoriler" class="sekmeler" role="tablist"></div><p class="mBilgi" role="status"></p><div id="urunler" class="urunler"></div>
+</section>
 
-  <section id="ozellik" class="wrap bolum"><h2>Neden <span class="sad">Hydracraft</span>?</h2><div id="ozellikler" class="dortlu"></div></section>
+<section data-sayfa="kredi" class="wrap sayfa">
+  <h1 data-yaz="krediBaslik" data-k="krediBaslik"></h1><p class="alt2" data-yaz="krediYazi" data-k="krediYazi"></p>
+  <p class="mBilgi" role="status"></p><div id="paketler" class="urunler paketler"></div>
+  <div id="odemelerim" class="kart" hidden><h2>Son ödemelerin</h2><ul></ul></div>
+</section>
 
-  <section id="vip" class="wrap bolum"><h2>VIP paketleri</h2><p class="alt2">Krediyle alınır, sandığına düşer, istediğin zaman etkinleştirirsin.</p><p class="mBilgi" role="status"></p><div id="vipler" class="vipler"></div></section>
+<section data-sayfa="sepet" class="wrap sayfa">
+  <h1>Sepetim</h1><p class="mBilgi" role="status"></p><div id="sepetListe" class="kart"></div>
+</section>
 
-  <section id="galeri" class="wrap bolum"><h2>Sunucudan kareler</h2><div id="fotolar" class="fotolar"></div></section>
+<section data-sayfa="sandik" class="wrap sayfa">
+  <h1>Sandığım</h1><p class="alt2">Etkinleştirdiğin eşya, oyunda girişliyken birkaç saniye içinde hesabına gelir.</p><p class="hata"></p><div id="esyalar" class="urunler"></div>
+</section>
 
-  <section id="sss" class="wrap bolum iki">
-    <div><h2>Sık sorulanlar</h2><div id="sssListe"></div></div>
-    <div id="kurallar"><h2>Kurallar</h2><ol id="kuralListe" class="kart"></ol></div>
-  </section>
-</div>
+<section data-sayfa="siralama" class="wrap sayfa">
+  <h1>Sıralama</h1><div class="iki"><div class="kart"><h2>En çok oynayanlar</h2><ol id="sSure"></ol></div><div class="kart"><h2>En çok destek olanlar</h2><ol id="sDestek"></ol></div></div>
+</section>
 
-<div id="gorunum" class="wrap">
-  <section id="magaza"><h1>Mağaza</h1><p class="mBilgi" id="mBilgi" role="status"></p><p class="alt2"><a href="#vip">VIP paketlerine bak</a></p><div id="urunler" class="urunler"></div></section>
-  <section id="destek" class="kart metin"><h1>Destek</h1><p>Hata bildirimi ve sorular için Discord sunucumuzda talep aç.</p><a class="dugme discord dlink2" target="_blank" rel="noopener" hidden>Discord'a git</a><p class="dyok">Discord bağlantısı yakında eklenecek.</p></section>
-  <section id="giris"><form id="girisForm" class="kart giriskart"><img class="logo" src="logo.png" alt=""><h1>Giriş Yap</h1><p>Oyundaki adın ve şifrenle gir.</p>
-    <label>Oyuncu adı<input name="ad" required autocomplete="username" maxlength="16"></label>
-    <label>Şifre<input name="sifre" type="password" required autocomplete="current-password"></label>
-    <button class="dugme">Giriş yap</button><p class="hata" role="status"></p><p class="alt">Hesabın yok mu? <a href="#kayit">Kayıt ol</a></p></form></section>
-  <section id="kayit"><form id="kayitForm" class="kart giriskart"><img class="logo" src="logo.png" alt=""><h1>Kayıt Ol</h1><p>Bu hesapla oyuna da gireceksin.</p>
-    <label>Minecraft oyuncu adın<input name="ad" required autocomplete="username" pattern="[A-Za-z0-9_]{3,16}" title="3-16 karakter: harf, rakam, _" maxlength="16"></label>
-    <label>Şifre (en az 6 karakter)<input name="sifre" type="password" required minlength="6" maxlength="72" autocomplete="new-password"></label>
-    <label>Şifre tekrar<input name="tekrar" type="password" required autocomplete="new-password"></label>
-    <button class="dugme">Hesap oluştur</button><p class="hata" role="status"></p><p class="alt">Zaten hesabın var mı? <a href="#giris">Giriş yap</a></p></form></section>
-  <section id="sandik"><h1>Sandığım</h1><p class="alt2">Etkinleştirdiğin eşya, oyunda girişliyken birkaç saniye içinde hesabına gelir.</p><p class="hata"></p><div id="esyalar" class="urunler"></div></section>
-  <section id="profil">
-    <div id="profilim" hidden>
-      <div class="kart pbas"><i id="pHarf"></i><div><h1 id="pAd"></h1><span id="pKaynak"></span></div><button class="dugme cizgi" id="cikis">Çıkış yap</button></div>
-      <div class="sayilar"><div class="kart"><small>Oynama süresi</small><b id="pSure"></b></div><div class="kart"><small>Kredi</small><b id="pKredi"></b></div><div class="kart"><small>Kayıt tarihi</small><b id="pKayit"></b></div><div class="kart"><small>Son giriş</small><b id="pSon"></b></div></div>
-      <div class="kart"><h2>Yetkili başvurularım</h2><ul id="pBasvuru"></ul></div>
-    </div><p class="hata"></p>
-  </section>
-  <section id="basvuru" class="kart metin"><h1>Yetkili başvurusu</h1>
-    <p id="bGiris">Başvurmak için önce <a href="#giris"><b>giriş yap</b></a>.</p><ul id="bDurum"></ul>
-    <form id="basvuruForm" hidden><input name="yas" placeholder="Yaşın" required maxlength="3"><input name="discord" placeholder="Discord kullanıcı adın" required maxlength="40">
-      <textarea name="deneyim" placeholder="Daha önce yetkililik deneyimin" required maxlength="1000"></textarea>
-      <textarea name="neden" placeholder="Neden seni seçmeliyiz?" required maxlength="1000"></textarea><button class="dugme">Başvuruyu gönder</button></form>
-    <p id="bHata" role="status"></p>
-  </section>
-</div>
+<section data-sayfa="yazi" class="wrap sayfa"><h1 id="yaziBaslik"></h1><div id="yaziIcerik" class="kart yazi"></div></section>
+
+<section data-sayfa="basvuru" class="wrap sayfa"><div class="kart dar"><h1>Yetkili başvurusu</h1>
+  <p id="bGiris">Başvurmak için önce <a class="bag" href="#giris">giriş yap</a>.</p><ul id="bDurum"></ul>
+  <form id="basvuruForm" hidden><input name="yas" placeholder="Yaşın" required maxlength="3"><input name="discord" placeholder="Discord kullanıcı adın" required maxlength="40">
+    <textarea name="deneyim" placeholder="Daha önce yetkililik deneyimin" required maxlength="1000"></textarea>
+    <textarea name="neden" placeholder="Neden seni seçmeliyiz?" required maxlength="1000"></textarea><button class="dugme">Başvuruyu gönder</button></form>
+  <p id="bHata" role="status"></p></div></section>
+
+<section data-sayfa="giris" class="wrap sayfa"><form id="girisForm" class="kart giriskart"><img class="logo" src="logo.png" alt=""><h1>Giriş Yap</h1><p>Oyundaki adın ve şifrenle gir.</p>
+  <label>Oyuncu adı<input name="ad" required autocomplete="username" maxlength="16"></label>
+  <label>Şifre<input name="sifre" type="password" required autocomplete="current-password"></label>
+  <button class="dugme">Giriş yap</button><p class="hata" role="status"></p><p class="alt">Hesabın yok mu? <a class="bag" href="#kayit">Kayıt ol</a></p></form></section>
+
+<section data-sayfa="kayit" class="wrap sayfa"><form id="kayitForm" class="kart giriskart"><img class="logo" src="logo.png" alt=""><h1>Kayıt Ol</h1><p>Bu hesapla oyuna da gireceksin.</p>
+  <label>Minecraft oyuncu adın<input name="ad" required autocomplete="username" pattern="[A-Za-z0-9_]{3,16}" title="3-16 karakter: harf, rakam, _" maxlength="16"></label>
+  <label>Şifre (en az 6 karakter)<input name="sifre" type="password" required minlength="6" maxlength="72" autocomplete="new-password"></label>
+  <label>Şifre tekrar<input name="tekrar" type="password" required autocomplete="new-password"></label>
+  <button class="dugme">Hesap oluştur</button><p class="hata" role="status"></p><p class="alt">Zaten hesabın var mı? <a class="bag" href="#giris">Giriş yap</a></p></form></section>
+
+<section data-sayfa="profil" class="wrap sayfa">
+  <div id="profilim" hidden>
+    <div class="kart pbas"><img id="pKafa" alt=""><div><h1 id="pAd"></h1><span id="pKaynak"></span></div><button class="dugme cizgi" id="cikis">Çıkış yap</button></div>
+    <div class="sayilar"><div class="kart"><small>Oynama süresi</small><b id="pSure"></b></div><div class="kart"><small data-yaz="parabirimi"></small><b id="pKredi"></b></div><div class="kart"><small>Kayıt tarihi</small><b id="pKayit"></b></div><div class="kart"><small>Son giriş</small><b id="pSon"></b></div></div>
+    <div class="kart"><h2>Yetkili başvurularım</h2><ul id="pBasvuru"></ul></div>
+  </div><p class="hata"></p>
+</section>
 </main>
-<div id="perde" hidden><aside id="cekmece" aria-label="Hesap menüsü">
-  <div class="cbas"><i id="cHarf"></i><b id="cAd"></b><button id="cCikis">Çıkış yap</button></div>
-  <small>ÖZET</small><div class="ikili"><div><b id="cKredi"></b>Kredi</div><div><b id="cSure"></b>Oynama süresi</div></div>
-  <small>HESABIM</small><div class="ikili"><a href="#profil">Profilim</a><a href="#sandik">Sandık</a><a href="#magaza">Mağaza</a><a href="#basvuru">Başvuru</a></div>
-</aside></div>
+
 <footer><div class="wrap">
-  <div><a class="marka" href="#anasayfa"><img class="logo" src="logo.png" alt=""><span class="sad">Hydracraft</span></a><p id="hakkinda">Hydracraft bir SMP Minecraft sunucusudur.</p></div>
-  <div class="hizli"><a href="#smp">SMP</a><a href="#vip">VIP</a><a href="#sss">SSS</a><a href="#destek">Destek</a></div>
-  <div id="sosyal"></div>
+  <div data-k="hakkinda"><a class="marka" href="#"><img class="logo" src="logo.png" alt=""><span class="sad">Hydracraft</span></a><p data-yaz="hakkinda"></p><p class="eposta" data-k="eposta"></p></div>
+  <nav class="yasallar" aria-label="Sözleşmeler"><a href="#mesafeli">Mesafeli Satış Sözleşmesi</a><a href="#uyelik">Üyelik Sözleşmesi</a><a href="#gizlilik">Gizlilik Sözleşmesi</a><a href="#iletisim">İletişim</a><a href="#kvkk">KVKK Aydınlatma Metni</a></nav>
+  <div class="sosyal"></div>
   <p class="yasal">© <span id="yil"></span> <span class="sad">Hydracraft</span>. Mojang Studios ile resmi bir bağlantısı yoktur.</p>
 </div></footer>
 <div id="bildirim" role="status"></div>
-<script src="app.js"></script><script src="api.js"></script><script src="hesap.js"></script>
+<script src="ayarlar.js?v=3"></script><script src="api.js?v=3"></script><script src="app.js?v=3"></script>
 </body>
 </html>
