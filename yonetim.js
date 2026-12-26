@@ -104,7 +104,7 @@ const SAYFA = {
     const vipForm = v => {
       const [a, ad] = alan('Paket adı', { value: v.ad || '' }), [b, fiyat] = alan('Fiyat (kredi)', { type: 'number', min: 0, value: v.fiyat ?? 0 });
       const [c, oz] = alan('Özellikler (her satıra bir tane)', { value: v.ozellikler || '' }, true), [k, komut] = alan('Konsol komutları (her satıra bir tane): lp user {oyuncu} parent addtemp vip 30d', { value: v.komut || '', rows: 4 }, true);
-      return kart(v.id ? v.ad : 'Yeni VIP paketi', a, b, c, k, v.id ? fotoAlani(v.id, v.foto) : el('p', { textContent: 'Fotoğraf, paketi kaydettikten sonra eklenir.' }),
+      return kart(v.id ? v.ad.replace(/<\/?#[0-9a-f]{6}>|[&§]#[0-9a-f]{6}|[&§][0-9a-fk-orx]/gi, '') : 'Yeni VIP paketi', a, b, c, k, v.id ? fotoAlani(v.id, v.foto) : el('p', { textContent: 'Fotoğraf, paketi kaydettikten sonra eklenir.' }),
         v.id ? el('p', { textContent: v.fiyat > 0 && v.komut ? 'Satışta.' : 'Sitede "Yakında" görünür: fiyat 0\'dan büyük ve komut dolu olmalı.' }) : '',
         dugme('Kaydet', () => yap('vip-kaydet', { id: v.id, ad: ad.value, fiyat: Number(fiyat.value), ozellikler: oz.value, komut: komut.value })), ' ',
         ...(v.id ? [dugme('Sil', async () => { if (confirm(v.ad + ' silinsin mi?')) await yap('vip-sil', { id: v.id }); })] : []));

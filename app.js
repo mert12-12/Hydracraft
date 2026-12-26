@@ -1,6 +1,27 @@
 const $ = id => document.getElementById(id);
 const $$ = s => document.querySelectorAll(s);
 const el = (t, metin, sinif) => { const e = document.createElement(t); if (metin !== undefined) e.textContent = metin; if (sinif) e.className = sinif; return e; };
+// Birdflop renk kodlu ismi renkli gösterir
+const sade = s => String(s || '').replace(/<\/?#[0-9a-f]{6}>|[&§]#[0-9a-f]{6}|[&§][0-9a-fk-orx]/gi, '');
+const MC = ['000', '00a', '0a0', '0aa', 'a00', 'a0a', 'fa0', 'aaa', '555', '55f', '5f5', '5ff', 'f55', 'f5f', 'ff5', 'fff'];
+const renkli = (t, ad) => {
+  const e = el(t); let renk = '', bicim = new Set();
+  const m = String(ad || '').replace(/[&§]x((?:[&§][0-9a-f]){6})/gi, (_, x) => '&#' + x.replace(/[&§]/g, ''));
+  for (const p of m.split(/(<\/?#[0-9a-f]{6}>|[&§]#[0-9a-f]{6}|[&§][0-9a-fk-or])/i)) {
+    const hex = p.match(/^(?:<|[&§])#([0-9a-f]{6})>?$/i), kod = p.match(/^[&§]([0-9a-fk-or])$/i)?.[1].toLowerCase();
+    if (hex) renk = '#' + hex[1];
+    else if (p.startsWith('</#')) renk = '';
+    else if (kod) { if ('lmno'.includes(kod)) bicim.add(kod); else if (kod !== 'k') { renk = kod === 'r' ? '' : '#' + MC[parseInt(kod, 16)]; bicim = new Set(); } }
+    else if (p) {
+      const x = el('span', p); x.style.color = renk;
+      if (bicim.has('l')) x.style.fontWeight = '900';
+      if (bicim.has('o')) x.style.fontStyle = 'italic';
+      x.style.textDecoration = [bicim.has('n') && 'underline', bicim.has('m') && 'line-through'].filter(Boolean).join(' ');
+      e.append(x);
+    }
+  }
+  return e;
+};
 const tarih = t => new Date(t).toLocaleDateString('tr-TR');
 const sure = s => `${Math.floor(s / 3600)} sa ${Math.floor(s % 3600 / 60)} dk`;
 const guvenli = u => /^https:\/\//i.test(u || '');
@@ -92,8 +113,8 @@ function sepetYaz(l) { try { localStorage.setItem('sepet', JSON.stringify(l)); s
 function urunKarti(u, vip) {
   const k = el('article', undefined, 'kart urun' + (vip ? ' vip' : '')), d = el('button', vip && !u.satilik ? 'Yakında' : 'Sepete ekle', 'dugme');
   d.disabled = !!vip && !u.satilik;
-  d.onclick = () => { sepetYaz([...sepet(), u.id]); bildir(u.ad + ' sepete eklendi'); };
-  k.append(el('h2', u.ad));
+  d.onclick = () => { sepetYaz([...sepet(), u.id]); bildir(sade(u.ad) + ' sepete eklendi'); };
+  k.append(renkli('h2', u.ad));
   if (vip) { const l = el('ul'); l.append(...String(u.ozellikler).split('\n').filter(s => s.trim()).map(s => el('li', s))); k.append(l); }
   else k.append(el('p', u.aciklama));
   k.append(el('span', vip && !u.satilik ? '' : `${u.fiyat} ${ayar.parabirimi}`, 'fiyat'), d);
@@ -118,7 +139,7 @@ function sepetCiz() {
   l.forEach((u, i) => {
     const s = el('div', undefined, 'sepetsatir'), sil = el('button', 'Çıkar', 'dugme cizgi');
     sil.onclick = () => { const y = l.map(x => x.id); y.splice(i, 1); sepetYaz(y); };
-    s.append(el('b', u.ad), el('span', `${u.fiyat} ${ayar.parabirimi}`), sil); kok.append(s);
+    s.append(renkli('b', u.ad), el('span', `${u.fiyat} ${ayar.parabirimi}`), sil); kok.append(s);
   });
   const toplam = l.reduce((t, u) => t + u.fiyat, 0), al = el('button', 'Satın al', 'dugme');
   al.onclick = async () => {
@@ -168,7 +189,7 @@ async function sandik() {
     const d = el('button', { bekliyor: 'Etkinleştir', istendi: 'Oyuna girince gelecek', veriliyor: 'Teslim ediliyor', teslim: 'Teslim edildi' }[x.durum], 'dugme');
     d.disabled = x.durum !== 'bekliyor';
     d.onclick = async () => { d.disabled = true; try { await istek('etkinlestir', { id: x.id }); await sandik(); } catch (e) { hataYaz(e.message); } };
-    k.append(el('h2', x.ad), el('p', tarih(x.zaman)), d); fotografEkle(k, x.foto); $('esyalar').append(k);
+    k.append(renkli('h2', x.ad), el('p', tarih(x.zaman)), d); fotografEkle(k, x.foto); $('esyalar').append(k);
   });
 }
 async function siralama() {
