@@ -90,7 +90,7 @@ const SAYFA = {
     const urunForm = u => {
       const [a, ad] = alan('Ürün adı', { value: u.ad || '' }), [b, fiyat] = alan('Fiyat (kredi)', { type: 'number', min: 1, value: u.fiyat ?? '' });
       const [c, kat] = alan('Kategori (örnek: Eşyalar, Anahtarlar)', { value: u.kategori || '' }), [e, ac] = alan('Açıklama', { value: u.aciklama || '' });
-      const [f, komut] = alan('Konsol komutu: give {oyuncu} diamond 5', { value: u.komut || '' });
+      const [f, komut] = alan('Konsol komutları (her satıra bir tane): give {oyuncu} diamond 5', { value: u.komut || '', rows: 4 }, true);
       const sec = u.id ? null : el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp' });
       return kart(u.id ? u.ad : 'Yeni ürün', el('div', { className: 'urunform' }, a, b, c, e, f),
         u.id ? fotoAlani(u.id, u.foto) : el('div', {}, el('label', { textContent: 'Fotoğraf (isteğe bağlı)' }), sec),
@@ -103,7 +103,7 @@ const SAYFA = {
     const komutlar = new Map((await api('oyuncular')).urunler.map(u => [u.id, u.komut]));
     const vipForm = v => {
       const [a, ad] = alan('Paket adı', { value: v.ad || '' }), [b, fiyat] = alan('Fiyat (kredi)', { type: 'number', min: 0, value: v.fiyat ?? 0 });
-      const [c, oz] = alan('Özellikler (her satıra bir tane)', { value: v.ozellikler || '' }, true), [k, komut] = alan('Konsol komutu: lp user {oyuncu} parent add vip', { value: v.komut || '' });
+      const [c, oz] = alan('Özellikler (her satıra bir tane)', { value: v.ozellikler || '' }, true), [k, komut] = alan('Konsol komutları (her satıra bir tane): lp user {oyuncu} parent addtemp vip 30d', { value: v.komut || '', rows: 4 }, true);
       return kart(v.id ? v.ad : 'Yeni VIP paketi', a, b, c, k, v.id ? fotoAlani(v.id, v.foto) : el('p', { textContent: 'Fotoğraf, paketi kaydettikten sonra eklenir.' }),
         v.id ? el('p', { textContent: v.fiyat > 0 && v.komut ? 'Satışta.' : 'Sitede "Yakında" görünür: fiyat 0\'dan büyük ve komut dolu olmalı.' }) : '',
         dugme('Kaydet', () => yap('vip-kaydet', { id: v.id, ad: ad.value, fiyat: Number(fiyat.value), ozellikler: oz.value, komut: komut.value })), ' ',
